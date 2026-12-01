@@ -15,6 +15,7 @@
 | 玩家怎么玩、账本怎么记 | `design/10-narrative.md` |
 | 代码怎么分层、存档怎么存 | `design/20-tech.md` |
 | 怎么跑、怎么发 | `build.md` |
+| 怎么切版本、怎么发 Release | `release.md` |
 | 当初为什么这么定 | `decisions/` |
 | 接下来可能做什么 | `design/backlog.md` |
 

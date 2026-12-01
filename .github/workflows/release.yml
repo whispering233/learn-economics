@@ -1,0 +1,26 @@
+# 版本发布工作流
+#
+# 触发：push 版本 tag（v*）。
+# 行为：从根 CHANGELOG.md 里找出该 tag 对应的版本段，创建 GitHub Release，
+#       正文即该版本段的 markdown。
+#
+# 前置：CHANGELOG.md 必须存在，且含有 `## [vX.Y.Z] - <日期>` 段。
+#       没有对应段时 action 会失败——这是有意的，防止发出空 Release。
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # tag_name 不传，从 GITHUB_REF（refs/tags/vX.Y.Z）自动取。
+      - uses: hermannm/release-from-changelog@v0.2.9

@@ -9,3 +9,4 @@
 - **候选：离线存档命名隔离** — 价值：`file://` 共享 origin，别的本地页面可能影响存档；来源：`design/20-tech.md`
 - **候选：非 Chrome 的 `file://` 兼容性验证** — 价值：决定离线版能否跨浏览器分发；来源：`design/20-tech.md`
 - **候选：移动端排版** — 价值：传播场景大概率是手机打开链接；来源：`design/00-master-design.md`
+- **候选：工作流 action 固定到 commit SHA** — 价值：目前用可读 tag（与 `ai-editor` 约定一致），SHA 能防 action 仓库被投毒；来源：`docs/release.md`
