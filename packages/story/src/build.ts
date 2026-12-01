@@ -4,7 +4,7 @@
  * 输入：ink/main.ink（含 INCLUDE 的其他章节）
  * 输出：dist/story.js、dist/manifest.js 及各自的 .d.ts
  *
- * 章节清单不手写，全部从编译产物派生（见 docs/decisions/0011）。
+ * 章节清单不手写，全部从编译产物派生。
  */
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'

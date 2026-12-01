@@ -1,5 +1,11 @@
 # 技术设计
 
+## 技术栈
+
+pnpm + TypeScript + Vite + React + Tailwind CSS 4。
+
+**版本以各 `package.json` 为准**，本文不复制版本号——复制了就会过期。
+
 ## 数据流
 
 单向，不可逆：
@@ -12,12 +18,24 @@ ink 源码 → 编译 → dist/story.js + manifest.js → 打包 → 浏览器
 
 ## 分包
 
-两个包，判据见 `decisions/0011`。
+切两个包。判据三条，至少满足两条才值得独立成包：
+
+> ① 独立的变更原因 ② 独立的构建步骤 ③ 独立的使用者
+
+| 候选 | ① | ② | ③ | 结论 |
+| :--- | :--- | :--- | :--- | :--- |
+| story | ✓ 剧情 vs 代码 | ✓ ink→js 编译 | ✗ | 够格 |
+| engine | ✓ 但稳定后很少改 | ✗ | ✗ | 不够格 |
+| ui | ✓ 同上 | ✗ | ✗ | 不够格 |
+
+于是：
 
 | 包 | 职责 | 构建 |
 | :--- | :--- | :--- |
 | `packages/story` | ink 源、编译脚本、产物 | `node src/build.ts` |
 | `packages/app` | 引擎、UI、打包 | `vite build` |
+
+`engine` 与 `ui` 留在 app 内，靠目录边界隔离，不付 monorepo 的税。
 
 ## 章节清单不手写
 
@@ -29,7 +47,7 @@ ink 源码 → 编译 → dist/story.js + manifest.js → 打包 → 浏览器
 
 ```text
 app/src/
-├── engine/   ink 封装、存档。禁止 import react
+├── engine/   ink 封装、存档
 ├── ui/       纯展示组件
 └── App.tsx   状态与编排
 ```
@@ -42,7 +60,7 @@ app/src/
 
 | 字段 | 作用 |
 | :--- | :--- |
-| `storyState` | ink 的位置、变量、调用栈 |
+| `storyState` | ink 的位置、变量、调用栈、随机种子 |
 | `paragraphs` | 已经显示过的段落 |
 
 **为什么两样都要**：ink 的 state 只记录"当前停在哪"，不记录已经读过的内容。只存 state，读档后屏幕会变空。

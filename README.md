@@ -4,7 +4,7 @@
 
 不读书、不听讲。你做决定，世界给你看后果——没有人告诉你答案。
 
-**在线玩**：https://whispering233.github.io/learn-economics/
+**在线玩**：<https://whispering233.github.io/learn-economics/>
 
 ## 它是什么样的
 
@@ -55,7 +55,6 @@ pnpm build:offline # 单文件离线版 → packages/app/dist-offline/index.html
 | 代码怎么分层，存档怎么存 | `docs/design/20-tech.md` |
 | 怎么跑，怎么发 | `docs/build.md` |
 | 怎么切版本，怎么发版 | `docs/release.md` |
-| 当初为什么这么定 | `docs/decisions/` |
 | 接下来可能做什么 | `docs/design/backlog.md` |
 
 ## 理念
