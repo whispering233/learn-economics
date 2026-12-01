@@ -34,7 +34,7 @@ app/src/
 └── App.tsx   状态与编排
 ```
 
-`engine` 不 import react 由 lint 强制，保证它可以脱离 DOM 测试。
+`engine` 不 import react，保证它可以脱离 DOM 测试。**这条目前靠人工约定，尚未接入 lint 强制。**
 
 ## 存档
 

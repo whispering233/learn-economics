@@ -1,5 +1,5 @@
 import type { Story } from 'inkjs'
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { createStory, drainParagraphs, readChoices } from './engine/runner'
 import type { ChoiceView } from './engine/runner'
 import { clearSave, loadSave, writeSave } from './engine/save'
@@ -34,12 +34,11 @@ const bootstrap = (): Boot => {
 
 export const App = () => {
   const [boot] = useState(bootstrap)
-  const storyRef = useRef(boot.story)
   const [paragraphs, setParagraphs] = useState<readonly string[]>(boot.paragraphs)
   const [choices, setChoices] = useState<readonly ChoiceView[]>(boot.choices)
 
   const choose = (index: number) => {
-    const story = storyRef.current
+    const story = boot.story
     const picked = story.currentChoices.find((choice) => choice.index === index)
 
     story.ChooseChoiceIndex(index)
