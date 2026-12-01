@@ -1,0 +1,11 @@
+{
+  "name": "learn-economics",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r build",
+    "build:offline": "pnpm --filter @learn-economics/story build && pnpm --filter @learn-economics/app build:offline",
+    "dev": "pnpm --filter @learn-economics/story build && pnpm --filter @learn-economics/app dev",
+    "typecheck": "pnpm -r typecheck"
+  }
+}

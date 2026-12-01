@@ -1,0 +1,25 @@
+{
+  "name": "@learn-economics/story",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/story.d.ts",
+      "default": "./dist/story.js"
+    },
+    "./manifest": {
+      "types": "./dist/manifest.d.ts",
+      "default": "./dist/manifest.js"
+    }
+  },
+  "scripts": {
+    "build": "node src/build.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "inkjs": "^2.4.0",
+    "typescript": "^7.0.2"
+  }
+}
